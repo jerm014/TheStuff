@@ -3,14 +3,39 @@
 
 ## Resources
 
+**Read or watch**:
+
+* [Relational database](https://en.wikipedia.org/wiki/Relational_database)
+* [NoSQL](https://en.wikipedia.org/wiki/NoSQL)
+* [SELECT Statement (MySQL)](https://dev.mysql.com/doc/refman/8.0/en/select.html)
+* [JOIN Clause (MySQL)](https://dev.mysql.com/doc/refman/8.0/en/join.html)
+* [MySQL Handling of GROUP BY](https://dev.mysql.com/doc/refman/8.0/en/group-by-handling.html)
+* [How MySQL Uses Indexes](https://dev.mysql.com/doc/refman/8.0/en/mysql-indexes.html)
+* [Using Stored Routines (MySQL)](https://dev.mysql.com/doc/refman/8.0/en/stored-routines.html)
+* [Using Triggers (MySQL)](https://dev.mysql.com/doc/refman/8.0/en/triggers.html)
+* [Using Views (MySQL)](https://dev.mysql.com/doc/refman/8.0/en/views.html)
+* [MongoDB CRUD Operations](https://www.mongodb.com/docs/manual/crud/)
+* [Aggregation Operations (MongoDB)](https://www.mongodb.com/docs/manual/aggregation/)
+* [Get Started with PyMongo](https://www.mongodb.com/docs/languages/python/pymongo-driver/current/get-started/)
+
 **As references**:
 
 * [MySQL 8.0 Reference Manual](https://dev.mysql.com/doc/refman/8.0/en/)
+* [CREATE TABLE Statement](https://dev.mysql.com/doc/refman/8.0/en/create-table.html)
+* [CREATE INDEX Statement](https://dev.mysql.com/doc/refman/8.0/en/create-index.html)
+* [CREATE PROCEDURE and CREATE FUNCTION Statements](https://dev.mysql.com/doc/refman/8.0/en/create-procedure.html)
+* [Trigger Syntax and Examples](https://dev.mysql.com/doc/refman/8.0/en/trigger-syntax.html)
+* [CREATE VIEW Statement](https://dev.mysql.com/doc/refman/8.0/en/create-view.html)
+* [Aggregate Function Descriptions](https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html)
 * [MongoDB Shell (mongosh)](https://www.mongodb.com/docs/mongodb-shell/)
+* [Documents (MongoDB)](https://www.mongodb.com/docs/manual/core/document/)
+* [db.collection.updateMany()](https://www.mongodb.com/docs/manual/reference/method/db.collection.updateMany/)
+* [$regex](https://www.mongodb.com/docs/manual/reference/operator/query/regex/)
 * [PyMongo documentation](https://pymongo.readthedocs.io/en/stable/)
+* [pymongo collection API](https://pymongo.readthedocs.io/en/stable/api/pymongo/collection.html)
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to explain to anyone, **without the help of Google**:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), **without the help of Google**:
 
 ### General
 
@@ -46,6 +71,104 @@ At the end of this project, you are expected to be able to explain to anyone, **
 * Your code should use the `pycodestyle` style
 * All your modules and functions should have documentation
 * Your code should not be executed when imported (by using `if __name__ == "__main__":`)
+
+## Quiz questions
+
+#### Question #0
+
+Which SQL clause filters groups after an aggregate such as `COUNT()` or `SUM()` has been computed?
+
+ * `WHERE`
+
+ * `HAVING`
+
+ * `ORDER BY`
+
+ * `LIMIT`
+
+#### Question #1
+
+In `SELECT ... FROM tv_shows LEFT JOIN tv_show_genres ON ...`, what appears in the `tv_show_genres` columns for a show that has no genre linked?
+
+ * The show is left out of the result
+
+ * `0`
+
+ * `NULL`
+
+ * An empty string
+
+#### Question #2
+
+Inside a MySQL `BEFORE UPDATE` trigger, how do you refer to a column's value as it was before the update?
+
+ * `NEW.column_name`
+
+ * `OLD.column_name`
+
+ * `PREVIOUS.column_name`
+
+ * `@column_name`
+
+#### Question #3
+
+Why do the stored procedure and trigger scripts change the client's `DELIMITER` before `CREATE PROCEDURE`?
+
+ * MySQL requires `$$` at the end of every statement
+
+ * The routine body holds statements that end in `;`, so the client needs another marker for the end of the whole definition
+
+ * It makes the procedure run faster
+
+ * It switches the session to a different character set
+
+#### Question #4
+
+What is a view in MySQL?
+
+ * A copy of a table stored on disk
+
+ * A stored query that acts as a virtual table
+
+ * An index on several columns
+
+ * A backup of the database
+
+#### Question #5
+
+What does `CREATE INDEX idx_name_first ON names (name(1));` index?
+
+ * The first row of the `names` table
+
+ * Only the first character of each `name` value
+
+ * The `name` column, sorted in descending order
+
+ * The first column of the `names` table
+
+#### Question #6
+
+Which `mongosh` method updates every document in a collection that matches a filter?
+
+ * `db.collection.updateOne()`
+
+ * `db.collection.replaceOne()`
+
+ * `db.collection.updateMany()`
+
+ * `db.collection.insertMany()`
+
+#### Question #7
+
+In what format does MongoDB store documents?
+
+ * CSV
+
+ * BSON, a binary representation of JSON
+
+ * XML
+
+ * Fixed-width rows
 
 ## Tasks
 ---

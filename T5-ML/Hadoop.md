@@ -3,21 +3,39 @@
 
 ## Resources
 
+**Read or watch**:
+
+* [Apache Hadoop](https://en.wikipedia.org/wiki/Apache_Hadoop)
+* [HDFS Architecture](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html)
+* [HDFS Users Guide](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsUserGuide.html)
+* [Hadoop: Setting up a Single Node Cluster](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-common/SingleCluster.html)
+* [MapReduce](https://en.wikipedia.org/wiki/MapReduce)
+* [MapReduce: Simplified Data Processing on Large Clusters](https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/)
+* [MapReduce Tutorial](https://hadoop.apache.org/docs/stable/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html)
+* [Hadoop Streaming](https://hadoop.apache.org/docs/stable/hadoop-streaming/HadoopStreaming.html)
+
 **As references**:
 
 * [Hadoop FileSystem Shell](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-common/FileSystemShell.html)
-* [Hadoop Streaming](https://hadoop.apache.org/docs/stable/hadoop-streaming/HadoopStreaming.html)
+* [HDFS Commands Guide](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HDFSCommands.html)
+* [Snakebite documentation](https://snakebite.readthedocs.io/en/latest/)
+* [Snakebite client library](https://snakebite.readthedocs.io/en/latest/client.html)
+* [heapq (Python docs)](https://docs.python.org/3/library/heapq.html)
+* [csv (Python docs)](https://docs.python.org/3/library/csv.html)
+* [sys (Python docs)](https://docs.python.org/3/library/sys.html)
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to explain to anyone, **without the help of Google**:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), **without the help of Google**:
 
 ### General
 
 * What is Hadoop?
 * What is HDFS, and how is it different from a local file system?
-* How to create, list, upload, read and delete files and directories in HDFS with `hdfs dfs`
+* What do the NameNode and the DataNodes do?
+* How to create directories, upload files and read files in HDFS with `hdfs dfs`
 * How to work with HDFS from Python
 * What is MapReduce? What do the mapper and the reducer each do?
+* What happens between the map and reduce phases (shuffle and sort)?
 * How to run a MapReduce job written in Python with Hadoop Streaming
 ## Requirements
 
@@ -28,9 +46,95 @@ At the end of this project, you are expected to be able to explain to anyone, **
 * The mapper and reducer are run with `python3` and start with `#!/usr/bin/env python3`
 * All your files must be executable
 
+## Quiz questions
+
+#### Question #0
+
+What does the HDFS NameNode do?
+
+ * It stores the file blocks and serves reads and writes of the data
+
+ * It manages the file system namespace and knows which DataNodes hold each block
+
+ * It runs the mapper scripts of a MapReduce job
+
+ * It compresses files before they are stored
+
+#### Question #1
+
+According to the HDFS Architecture guide, what is a typical HDFS block size?
+
+ * 4 KB
+
+ * 1 MB
+
+ * 128 MB
+
+ * 10 GB
+
+#### Question #2
+
+Which command creates the directory `/holbies/input` in HDFS, along with any missing parent directories?
+
+ * `hdfs dfs -mkdir -p /holbies/input`
+
+ * `hdfs dfs -put -p /holbies/input`
+
+ * `hdfs dfs -touch /holbies/input`
+
+ * `mkdir -p /holbies/input`
+
+#### Question #3
+
+What does `hdfs dfs -put lao.txt /holbies/input` do?
+
+ * Prints `lao.txt` to standard output
+
+ * Copies the local file `lao.txt` into the HDFS directory `/holbies/input`
+
+ * Moves `/holbies/input` to the local file `lao.txt`
+
+ * Deletes `lao.txt` from HDFS
+
+#### Question #4
+
+With Hadoop Streaming, how do a Python mapper and reducer receive and emit data?
+
+ * Through function arguments and return values
+
+ * By reading lines from standard input and writing lines to standard output, with the key and value separated by a tab by default
+
+ * By opening the HDFS files directly with `open()`
+
+ * Through a shared SQL database
+
+#### Question #5
+
+What does the framework do with the mapper output before it reaches the reducers?
+
+ * Nothing; each mapper sends its output straight to one reducer in the order produced
+
+ * It shuffles and sorts it so that all values for the same key reach the same reducer, grouped by key
+
+ * It deletes duplicate lines
+
+ * It writes it back to the input directory
+
+#### Question #6
+
+In the task 7 job, what is the `-files mapper.py,reducer.py` option for?
+
+ * It names the output files of the job
+
+ * It ships the two scripts to the nodes that run the job, so the tasks can execute them
+
+ * It sets the input files of the job
+
+ * It deletes the scripts after the job ends
+
 ## Tasks
 
-The first three scripts in the repo have no task numbers in their names. They are listed here in the order they were committed, and the repo has no file for task 3.
+The first three scripts in the repo have no task numbers in their names, so they are listed here in the order they were committed. This repo and three other students' public repos for this project (claybowl/holbertonschool-hadoop, spindouken/atlas-hadoop, iamseaniam/atlas-machine_learning) all have `createdirectories.sh`, `lao.sh` and `text.sh` and none has a task 3 file, so task 3 most likely had nothing to submit; what it asked isn't known.
 
 ---
 ### 0. Create directories

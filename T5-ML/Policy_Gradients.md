@@ -3,18 +3,41 @@
 
 ## Resources
 
+**Read or watch**:
+
+* [Policy gradient method](https://en.wikipedia.org/wiki/Policy_gradient_method)
+* [Softmax function](https://en.wikipedia.org/wiki/Softmax_function)
+* [Part 3: Intro to Policy Optimization (OpenAI Spinning Up)](https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html)
+* [Vanilla Policy Gradient (OpenAI Spinning Up)](https://spinningup.openai.com/en/latest/algorithms/vpg.html)
+* [Policy Gradient Algorithms (Lil'Log)](https://lilianweng.github.io/posts/2018-04-08-policy-gradient/)
+* [Deep Reinforcement Learning: Pong from Pixels (Andrej Karpathy)](https://karpathy.github.io/2016/05/31/rl/)
+* [Unit 4 Introduction: Policy Gradient with REINFORCE (Hugging Face Deep RL Course)](https://huggingface.co/learn/deep-rl-course/unit4/introduction)
+* [Policy Gradient Methods for Reinforcement Learning with Function Approximation (Sutton et al., NeurIPS 1999)](https://papers.nips.cc/paper/1713-policy-gradient-methods-for-reinforcement-learning-with-function-approximation)
+* [Reinforcement Learning: An Introduction (Sutton & Barto, 2nd edition)](https://incompleteideas.net/book/the-book-2nd.html)
+
 **As references**:
 
 * [Cart Pole (Gymnasium documentation)](https://gymnasium.farama.org/environments/classic_control/cart_pole/)
+* [Make and register (Gymnasium documentation)](https://gymnasium.farama.org/api/registry/)
+* [Env (Gymnasium documentation)](https://gymnasium.farama.org/api/env/)
+* [numpy.dot](https://numpy.org/doc/stable/reference/generated/numpy.dot.html)
+* [numpy.exp](https://numpy.org/doc/stable/reference/generated/numpy.exp.html)
+* [numpy.outer](https://numpy.org/doc/stable/reference/generated/numpy.outer.html)
+* [numpy.random.choice](https://numpy.org/doc/stable/reference/random/generated/numpy.random.choice.html)
+* [matplotlib.pyplot.plot](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.plot.html)
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to explain to anyone, **without the help of Google**:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), **without the help of Google**:
 
 ### General
 
 * What is a policy?
+* What is the difference between a value-based and a policy-based method?
+* What is the policy gradient theorem?
+* What is the log-derivative (likelihood ratio) trick?
 * How do you calculate a policy gradient?
 * What is the Monte-Carlo policy gradient (REINFORCE)?
+* What is a discounted return, and how is it computed over an episode?
 * Why does a softmax policy suit a problem with a small, discrete set of actions?
 ## Requirements
 
@@ -27,6 +50,92 @@ At the end of this project, you are expected to be able to explain to anyone, **
 * Your code should use the `pycodestyle` style
 * All your modules and functions should have documentation
 * All your files must be executable
+
+## Quiz questions
+
+#### Question #0
+
+What does a policy gradient method optimize directly?
+
+ * A Q-table
+
+ * The parameters of the policy, by gradient ascent on the expected return
+
+ * The replay buffer
+
+ * The discount factor
+
+#### Question #1
+
+Why is REINFORCE called a Monte-Carlo policy gradient method?
+
+ * It uses the full return of a sampled episode instead of a bootstrapped estimate
+
+ * It needs a model of the environment
+
+ * It uses a target network
+
+ * It picks actions uniformly at random
+
+#### Question #2
+
+What does the softmax function output?
+
+ * Unbounded real numbers
+
+ * A one-hot vector
+
+ * Non-negative values that sum to 1
+
+ * Values that are always 0.5
+
+#### Question #3
+
+Why subtract the largest logit before taking `exp` in a softmax?
+
+ * To avoid overflow without changing the resulting probabilities
+
+ * To make the probabilities sum to 2
+
+ * To always pick the greedy action
+
+ * To add exploration
+
+#### Question #4
+
+For a linear softmax policy `pi = softmax(s @ W)`, what is the gradient of `log pi(a | s)` with respect to `W`?
+
+ * `s`
+
+ * `onehot(a)`
+
+ * `pi - s`
+
+ * `outer(s, onehot(a) - pi)`
+
+#### Question #5
+
+What does the log-derivative trick state?
+
+ * `grad p(x) = p(x) * grad log p(x)`
+
+ * `grad p(x) = log grad p(x)`
+
+ * `grad log p(x) = p(x) * grad p(x)`
+
+ * `grad p(x) = 1 / p(x)`
+
+#### Question #6
+
+What is the action space of `CartPole-v1`?
+
+ * `Discrete(2)`
+
+ * `Discrete(4)`
+
+ * `Box(4,)`
+
+ * `Discrete(18)`
 
 ## Tasks
 ---

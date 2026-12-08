@@ -3,12 +3,38 @@
 
 ## Resources
 
+**Read or watch**:
+
+* [10 minutes to pandas](https://pandas.pydata.org/docs/user_guide/10min.html)
+* [Intro to data structures](https://pandas.pydata.org/docs/user_guide/dsintro.html)
+* [IO tools (text, CSV, HDF5, ...)](https://pandas.pydata.org/docs/user_guide/io.html)
+* [Indexing and selecting data](https://pandas.pydata.org/docs/user_guide/indexing.html)
+* [MultiIndex / advanced indexing](https://pandas.pydata.org/docs/user_guide/advanced.html)
+* [Merge, join, concatenate and compare](https://pandas.pydata.org/docs/user_guide/merging.html)
+* [Working with missing data](https://pandas.pydata.org/docs/user_guide/missing_data.html)
+* [Group by: split-apply-combine](https://pandas.pydata.org/docs/user_guide/groupby.html)
+* [Time series / date functionality](https://pandas.pydata.org/docs/user_guide/timeseries.html)
+* [Chart visualization](https://pandas.pydata.org/docs/user_guide/visualization.html)
+
 **As references**:
 
-* [pandas documentation](https://pandas.pydata.org/docs/)
+* [pandas documentation](https://pandas.pydata.org/docs/index.html)
+* [pandas.DataFrame](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html)
+* [pandas.read_csv](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html)
+* [pandas.to_datetime](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html)
+* [pandas.DataFrame.rename](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rename.html)
+* [pandas.DataFrame.set_index](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.set_index.html)
+* [pandas.DataFrame.sort_values](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html)
+* [pandas.DataFrame.dropna](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html)
+* [pandas.DataFrame.fillna](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.fillna.html)
+* [pandas.concat](https://pandas.pydata.org/docs/reference/api/pandas.concat.html)
+* [pandas.DataFrame.swaplevel](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.swaplevel.html)
+* [pandas.DataFrame.describe](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html)
+* [pandas.DataFrame.resample](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.resample.html)
+* [pandas.DataFrame.plot](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.plot.html)
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to explain to anyone, **without the help of Google**:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), **without the help of Google**:
 
 ### General
 
@@ -22,6 +48,8 @@ At the end of this project, you are expected to be able to explain to anyone, **
 * How to sort a `pd.DataFrame`
 * How to use boolean logic with a `pd.DataFrame`
 * How to merge/concatenate/join `pd.DataFrame`s
+* How to handle missing values in a `pd.DataFrame`
+* How to work with timestamps and resample time series data
 * How to get statistical information from a `pd.DataFrame`
 * How to visualize a `pd.DataFrame`
 ## Requirements
@@ -38,6 +66,104 @@ At the end of this project, you are expected to be able to explain to anyone, **
 ## Datasets
 
 Most tasks use two files of one-minute Bitcoin price data: `coinbaseUSD_1-min_data_2014-12-01_to_2019-01-09.csv` and `bitstampUSD_1-min_data_2012-01-01_to_2020-04-22.csv`. Each has the columns `Timestamp`, `Open`, `High`, `Low`, `Close`, `Volume_(BTC)`, `Volume_(Currency)` and `Weighted_Price`. They are not included in the repo.
+
+## Quiz questions
+
+#### Question #0
+
+Which pandas function loads a comma-separated file into a `pd.DataFrame`?
+
+ * `pd.load_csv`
+
+ * `pd.read_csv`
+
+ * `pd.DataFrame.from_csv_file`
+
+ * `pd.open`
+
+#### Question #1
+
+Which indexer selects rows and columns by integer position rather than by label?
+
+ * `df.loc`
+
+ * `df.at`
+
+ * `df.iloc`
+
+ * `df.ix`
+
+#### Question #2
+
+A `Timestamp` column holds Unix times counted in seconds. Which call turns it into datetime values?
+
+ * `pd.to_datetime(df['Timestamp'], unit='s')`
+
+ * `pd.to_datetime(df['Timestamp'], unit='D')`
+
+ * `df['Timestamp'].astype(str)`
+
+ * `pd.to_timedelta(df['Timestamp'])`
+
+#### Question #3
+
+Which method fills each missing value with the last valid value above it in the same column?
+
+ * `df.bfill()`
+
+ * `df.dropna()`
+
+ * `df.ffill()`
+
+ * `df.interpolate(method='nearest')`
+
+#### Question #4
+
+What does `pd.concat([df2, df1], keys=['bitstamp', 'coinbase'])` add to the result?
+
+ * A new column named `keys`
+
+ * An outer index level that labels which input each row came from
+
+ * A sort of the rows by the key names
+
+ * Nothing; `keys` is ignored when concatenating rows
+
+#### Question #5
+
+What does `df.T` return?
+
+ * The first row of `df`
+
+ * The transpose of `df`, with rows and columns swapped
+
+ * The data types of each column
+
+ * The total of each column
+
+#### Question #6
+
+By default, which statistics does `df.describe()` report for each numeric column?
+
+ * Only the mean and the median
+
+ * Count, mean, standard deviation, minimum, 25th, 50th and 75th percentiles, and maximum
+
+ * Count, number of unique values, most common value and its frequency
+
+ * Sum, product and variance
+
+#### Question #7
+
+What must a `pd.DataFrame` have (unless `on` or `level` is given) for `df.resample('D')` to work?
+
+ * A datetime-like index
+
+ * A column named `Date`
+
+ * No missing values
+
+ * A `RangeIndex`
 
 ## Tasks
 ---

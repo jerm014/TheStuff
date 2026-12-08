@@ -3,20 +3,35 @@
 
 ## Resources
 
+**Read or watch**:
+
+* [REST](https://en.wikipedia.org/wiki/REST)
+* [JSON](https://en.wikipedia.org/wiki/JSON)
+* [HTTP request methods](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods)
+* [HTTP response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
+* [429 Too Many Requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429)
+* [Requests Quickstart](https://requests.readthedocs.io/en/latest/user/quickstart/)
+* [Using pagination in the REST API (GitHub Docs)](https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api)
+* [Rate limits for the REST API (GitHub Docs)](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
+
 **As references**:
 
 * [Requests: HTTP for Humans](https://requests.readthedocs.io/en/latest/)
+* [Requests Developer Interface](https://requests.readthedocs.io/en/latest/api/)
 * [SWAPI, the Star Wars API](https://swapi.dev/documentation)
 * [GitHub REST API endpoints for users](https://docs.github.com/en/rest/users/users)
 * [SpaceX-API](https://github.com/r-spacex/SpaceX-API)
+* [sys (Python docs)](https://docs.python.org/3/library/sys.html)
+* [datetime (Python docs)](https://docs.python.org/3/library/datetime.html)
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to explain to anyone, **without the help of Google**:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), **without the help of Google**:
 
 ### General
 
 * How to use the Python package `requests`
 * How to make HTTP GET requests
+* What HTTP status codes such as `200`, `403`, `404` and `429` mean
 * How to handle rate limits
 * How to handle pagination
 * How to fetch JSON resources
@@ -34,6 +49,92 @@ At the end of this project, you are expected to be able to explain to anyone, **
 * All your files must be executable
 
 The answers to these tasks come from live services, so the output changes over time and none is shown here. When this project was done (June 2025) the public SWAPI server had an expired certificate, which is why the SWAPI requests are made with `verify=False`.
+
+## Quiz questions
+
+#### Question #0
+
+Which HTTP method is meant to retrieve a resource without changing anything on the server?
+
+ * `POST`
+
+ * `GET`
+
+ * `PUT`
+
+ * `DELETE`
+
+#### Question #1
+
+What does the HTTP status code `404` mean?
+
+ * The request succeeded
+
+ * The client is not authenticated
+
+ * The requested resource was not found
+
+ * The server had an internal error
+
+#### Question #2
+
+What does the HTTP status code `429` mean?
+
+ * Too Many Requests: the client has hit a rate limit
+
+ * Gone: the resource was deleted permanently
+
+ * Conflict: the request clashes with the server's state
+
+ * Payload Too Large
+
+#### Question #3
+
+A JSON API returns results in pages, and each page has a `next` field with the URL of the following page. How do you collect every result?
+
+ * Request the first page only, since it holds all results
+
+ * Keep requesting the URL in `next` until it is `null` (`None` in Python)
+
+ * Add `?all=true` to the first URL
+
+ * Request page numbers at random until no new results appear
+
+#### Question #4
+
+When the GitHub REST API rate limit is used up, which response header gives the time at which the limit resets, in seconds since the Unix epoch?
+
+ * `x-ratelimit-limit`
+
+ * `x-ratelimit-remaining`
+
+ * `x-ratelimit-reset`
+
+ * `retry-after-epoch`
+
+#### Question #5
+
+With the `requests` package, what does `response.json()` return?
+
+ * The raw bytes of the body
+
+ * The body decoded from JSON into Python objects such as dicts and lists
+
+ * The response headers as a dict
+
+ * The HTTP status code
+
+#### Question #6
+
+What does REST stand for?
+
+ * Remote Execution of Server Tasks
+
+ * Representational State Transfer
+
+ * Reliable Encrypted Socket Transport
+
+ * Request and Session Tracking
 
 ## Tasks
 ---

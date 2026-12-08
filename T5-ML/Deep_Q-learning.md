@@ -3,12 +3,35 @@
 
 ## Resources
 
+**Read or watch**:
+
+* [Playing Atari with Deep Reinforcement Learning (Mnih et al., arXiv)](https://arxiv.org/abs/1312.5602)
+* [Deep Reinforcement Learning with Double Q-learning (van Hasselt et al., arXiv)](https://arxiv.org/abs/1509.06461)
+* [Dueling Network Architectures for Deep Reinforcement Learning (Wang et al., arXiv)](https://arxiv.org/abs/1511.06581)
+* [Prioritized Experience Replay (Schaul et al., arXiv)](https://arxiv.org/abs/1511.05952)
+* [Deep Q-Learning (Hugging Face Deep RL Course)](https://huggingface.co/learn/deep-rl-course/unit3/introduction)
+* [The Deep Q-Learning Algorithm (Hugging Face Deep RL Course)](https://huggingface.co/learn/deep-rl-course/unit3/deep-q-algorithm)
+* [Reinforcement Learning (DQN) Tutorial (PyTorch)](https://docs.pytorch.org/tutorials/intermediate/reinforcement_q_learning.html)
+* [Part 2: Kinds of RL Algorithms (OpenAI Spinning Up)](https://spinningup.openai.com/en/latest/spinningup/rl_intro2.html)
+* [Huber loss](https://en.wikipedia.org/wiki/Huber_loss)
+* [Reinforcement Learning: An Introduction (Sutton & Barto, 2nd edition)](https://incompleteideas.net/book/the-book-2nd.html)
+
 **As references**:
 
 * [Breakout (Arcade Learning Environment documentation)](https://ale.farama.org/environments/breakout/)
+* [Misc Wrappers: AtariPreprocessing (Gymnasium documentation)](https://gymnasium.farama.org/api/wrappers/misc_wrappers/)
+* [Env (Gymnasium documentation)](https://gymnasium.farama.org/api/env/)
+* [keras-rl2 (GitHub)](https://github.com/wau/keras-rl2)
+* [Keras-RL Documentation](https://keras-rl.readthedocs.io/en/latest/)
+* [DQNAgent (Keras-RL Documentation)](https://keras-rl.readthedocs.io/en/latest/agents/dqn/)
+* [tf.keras.layers.Conv2D](https://www.tensorflow.org/api_docs/python/tf/keras/layers/Conv2D)
+* [tf.keras.layers.Flatten](https://www.tensorflow.org/api_docs/python/tf/keras/layers/Flatten)
+* [tf.keras.layers.Dense](https://www.tensorflow.org/api_docs/python/tf/keras/layers/Dense)
+* [tf.keras.layers.Lambda](https://www.tensorflow.org/api_docs/python/tf/keras/layers/Lambda)
+* [tf.keras.optimizers.Adam](https://www.tensorflow.org/api_docs/python/tf/keras/optimizers/Adam)
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to explain to anyone, **without the help of Google**:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), **without the help of Google**:
 
 ### General
 
@@ -17,6 +40,9 @@ At the end of this project, you are expected to be able to explain to anyone, **
 * What is replay memory?
 * What is the target network?
 * Why must we utilize two separate networks during training?
+* Why are Atari frames preprocessed and stacked before they reach the network?
+* Why are rewards clipped during training?
+* What is the Huber loss, and why is it used for the Q-learning error?
 * What is keras-rl? How do you use it?
 * What is Double DQN, and how does it change the target used for training?
 * What is a dueling network architecture?
@@ -30,6 +56,104 @@ At the end of this project, you are expected to be able to explain to anyone, **
 * A `README.md` file, at the root of the folder of the project, is mandatory
 * All your modules, classes and functions should have documentation
 * All your files must be executable
+
+## Quiz questions
+
+#### Question #0
+
+What is the main purpose of replay memory (experience replay) in DQN?
+
+ * To reuse past transitions and break the correlation between consecutive samples
+
+ * To save the network weights to disk
+
+ * To render the game on screen
+
+ * To decay epsilon
+
+#### Question #1
+
+What is the target network used for in DQN?
+
+ * Computing the TD target with weights that are held fixed between updates
+
+ * Choosing actions while the agent plays
+
+ * Preprocessing the Atari frames
+
+ * Storing transitions
+
+#### Question #2
+
+In Double DQN, which networks select and evaluate the next action in the training target?
+
+ * The target network selects and the target network evaluates
+
+ * The online network selects and the target network evaluates
+
+ * The online network selects and the online network evaluates
+
+ * The replay memory selects and the online network evaluates
+
+#### Question #3
+
+In a dueling network architecture, what are the two streams that are combined into the Q-values?
+
+ * An actor and a critic
+
+ * An encoder and a decoder
+
+ * A state-value stream and an advantage stream
+
+ * A policy network and a target network
+
+#### Question #4
+
+Why is a stack of 4 frames fed to the network instead of a single frame?
+
+ * A single frame carries no motion information, such as the ball's direction and speed
+
+ * Breakout has exactly 4 actions
+
+ * It quadruples the batch size
+
+ * It reduces memory use
+
+#### Question #5
+
+In "Playing Atari with Deep Reinforcement Learning", what does the network take as input?
+
+ * The console's RAM
+
+ * Hand-crafted game features
+
+ * Raw pixels from the screen
+
+ * Recorded human play
+
+#### Question #6
+
+How does the Huber loss behave?
+
+ * Quadratic for small errors and linear for large errors
+
+ * Linear for every error
+
+ * Quadratic for every error
+
+ * Zero for large errors
+
+#### Question #7
+
+What is the default action space of `ALE/Breakout-v5`?
+
+ * `Discrete(2)`
+
+ * `Discrete(4)`
+
+ * `Discrete(6)`
+
+ * `Discrete(18)`
 
 ## Tasks
 ---

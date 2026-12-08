@@ -3,12 +3,30 @@
 
 ## Resources
 
+**Read or watch**:
+
+* [Temporal difference learning](https://en.wikipedia.org/wiki/Temporal_difference_learning)
+* [Monte Carlo method](https://en.wikipedia.org/wiki/Monte_Carlo_method)
+* [State-action-reward-state-action (SARSA)](https://en.wikipedia.org/wiki/State%E2%80%93action%E2%80%93reward%E2%80%93state%E2%80%93action)
+* [Q-learning](https://en.wikipedia.org/wiki/Q-learning)
+* [Monte Carlo vs Temporal Difference Learning (Hugging Face Deep RL Course)](https://huggingface.co/learn/deep-rl-course/unit2/mc-vs-td)
+* [Part 2: Kinds of RL Algorithms (OpenAI Spinning Up)](https://spinningup.openai.com/en/latest/spinningup/rl_intro2.html)
+* [A (Long) Peek into Reinforcement Learning](https://lilianweng.github.io/posts/2018-02-19-rl-overview/)
+* [Reinforcement Learning: An Introduction (Sutton & Barto, 2nd edition; chapters 5, 6, 7 and 12 cover Monte Carlo, TD, n-step TD and eligibility traces)](https://incompleteideas.net/book/the-book-2nd.html)
+
 **As references**:
 
 * [Frozen Lake (Gymnasium documentation)](https://gymnasium.farama.org/environments/toy_text/frozen_lake/)
+* [Make and register (Gymnasium documentation)](https://gymnasium.farama.org/api/registry/)
+* [Env (Gymnasium documentation)](https://gymnasium.farama.org/api/env/)
+* [numpy.zeros_like](https://numpy.org/doc/stable/reference/generated/numpy.zeros_like.html)
+* [numpy.random.uniform](https://numpy.org/doc/stable/reference/random/generated/numpy.random.uniform.html)
+* [numpy.random.randint](https://numpy.org/doc/stable/reference/random/generated/numpy.random.randint.html)
+* [numpy.argmax](https://numpy.org/doc/stable/reference/generated/numpy.argmax.html)
+* [numpy.exp](https://numpy.org/doc/stable/reference/generated/numpy.exp.html)
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to explain to anyone, **without the help of Google**:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), **without the help of Google**:
 
 ### General
 
@@ -31,6 +49,104 @@ At the end of this project, you are expected to be able to explain to anyone, **
 * Your code should use the `pycodestyle` style
 * All your modules and functions should have documentation
 * All your files must be executable
+
+## Quiz questions
+
+#### Question #0
+
+When does Monte Carlo prediction update the value of a visited state?
+
+ * After the episode ends, using the actual return
+
+ * After every step, using the estimated value of the next state
+
+ * Before the episode starts
+
+ * Only when the agent reaches the goal
+
+#### Question #1
+
+What does bootstrapping mean in temporal difference learning?
+
+ * Sampling the data with replacement
+
+ * Updating an estimate from other estimates
+
+ * Restarting the environment after each episode
+
+ * Initializing the value table at random
+
+#### Question #2
+
+What is the one-step TD error?
+
+ * `delta = r - V(s)`
+
+ * `delta = V(s') - V(s)`
+
+ * `delta = r + gamma * V(s') - V(s)`
+
+ * `delta = gamma * r`
+
+#### Question #3
+
+What does TD(&lambda;) reduce to when &lambda; = 0?
+
+ * One-step TD, TD(0)
+
+ * Monte Carlo
+
+ * SARSA
+
+ * Q-learning
+
+#### Question #4
+
+Where does the name SARSA come from?
+
+ * The tuple (state, action, reward, next state, next action) used in each update
+
+ * State-Action-Reward-Search-Algorithm
+
+ * Stochastic Approximation of Reward with Sampled Actions
+
+ * The name of the algorithm's author
+
+#### Question #5
+
+Which statement about SARSA and Q-learning (SARSAMAX) is correct?
+
+ * SARSA is off-policy and Q-learning is on-policy
+
+ * SARSA is on-policy and Q-learning is off-policy
+
+ * Both are on-policy
+
+ * Both are off-policy
+
+#### Question #6
+
+What is an eligibility trace?
+
+ * A decaying record of recently visited states (or state-action pairs) that spreads each TD error back over them
+
+ * The list of terminal states
+
+ * The replay buffer
+
+ * A schedule for the learning rate
+
+#### Question #7
+
+In accumulating-trace TD(&lambda;), by what factor are all traces multiplied after each step?
+
+ * `alpha`
+
+ * `epsilon`
+
+ * `1 - lambda`
+
+ * `gamma * lambda`
 
 ## Tasks
 ---

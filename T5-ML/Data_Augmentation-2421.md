@@ -3,13 +3,34 @@
 
 ## Resources
 
+**Read or watch**:
+
+* [Data augmentation](https://en.wikipedia.org/wiki/Data_augmentation)
+* [Overfitting](https://en.wikipedia.org/wiki/Overfitting)
+* [Data augmentation (TensorFlow tutorial)](https://www.tensorflow.org/tutorials/images/data_augmentation)
+* [Image Augmentation (Dive into Deep Learning)](https://d2l.ai/chapter_computer-vision/image-augmentation.html)
+* [The Effectiveness of Data Augmentation in Image Classification using Deep Learning](https://arxiv.org/abs/1712.04621)
+* [ImageNet Classification with Deep Convolutional Neural Networks](https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html)
+* [AlexNet](https://en.wikipedia.org/wiki/AlexNet)
+* [Principal component analysis](https://en.wikipedia.org/wiki/Principal_component_analysis)
+
 **As references**:
 
 * [tf.image](https://www.tensorflow.org/api_docs/python/tf/image)
+* [tf.image.flip_left_right](https://www.tensorflow.org/api_docs/python/tf/image/flip_left_right)
+* [tf.image.random_crop](https://www.tensorflow.org/api_docs/python/tf/image/random_crop)
+* [tf.image.rot90](https://www.tensorflow.org/api_docs/python/tf/image/rot90)
+* [tf.image.random_contrast](https://www.tensorflow.org/api_docs/python/tf/image/random_contrast)
+* [tf.image.random_brightness](https://www.tensorflow.org/api_docs/python/tf/image/random_brightness)
+* [tf.image.adjust_hue](https://www.tensorflow.org/api_docs/python/tf/image/adjust_hue)
+* [tf.linalg.matvec](https://www.tensorflow.org/api_docs/python/tf/linalg/matvec)
+* [tf.random.set_seed](https://www.tensorflow.org/api_docs/python/tf/random/set_seed)
+* [tfds.load](https://www.tensorflow.org/datasets/api_docs/python/tfds/load)
 * [stanford_dogs (TensorFlow Datasets)](https://www.tensorflow.org/datasets/catalog/stanford_dogs)
+* [matplotlib.pyplot.imshow](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.imshow.html)
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to explain to anyone, **without the help of Google**:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), **without the help of Google**:
 
 ### General
 
@@ -17,6 +38,8 @@ At the end of this project, you are expected to be able to explain to anyone, **
 * When should you perform data augmentation?
 * What are the benefits of using data augmentation?
 * What are the various ways to perform data augmentation?
+* What is the difference between a random augmentation and a fixed one?
+* How to augment images with TensorFlow's `tf.image` module
 * What is PCA color augmentation, and where does it come from?
 ## Requirements
 
@@ -29,6 +52,92 @@ At the end of this project, you are expected to be able to explain to anyone, **
 * Your code should use the `pycodestyle` style
 * All your modules and functions should have documentation
 * All your files must be executable
+
+## Quiz questions
+
+#### Question #0
+
+What is the main goal of data augmentation when training an image classifier?
+
+ * To shrink the dataset so training runs faster
+
+ * To help the model generalize by training it on label-preserving variations of the existing images
+
+ * To remove mislabeled images from the training set
+
+ * To replace the validation set
+
+#### Question #1
+
+To which data are random augmentations such as flips and crops normally applied?
+
+ * The training data only
+
+ * The test data only
+
+ * The validation and test data only
+
+ * Every split, including the test set, in the same random way
+
+#### Question #2
+
+Which `tf.image` function flips an image horizontally?
+
+ * `tf.image.flip_up_down`
+
+ * `tf.image.transpose`
+
+ * `tf.image.flip_left_right`
+
+ * `tf.image.central_crop`
+
+#### Question #3
+
+With its default `k=1`, what does `tf.image.rot90` do to an image?
+
+ * Rotates it 90 degrees clockwise
+
+ * Rotates it 90 degrees counter-clockwise
+
+ * Rotates it 180 degrees
+
+ * Flips it along its diagonal
+
+#### Question #4
+
+Which augmentation could change the correct label of an image, and so needs care before it is used?
+
+ * A small change in brightness of a photo of a dog
+
+ * A horizontal flip of a photo of a cat
+
+ * A 180 degree rotation of an image of the handwritten digit 6
+
+ * A small random crop of a photo of a car
+
+#### Question #5
+
+Which paper introduced PCA color augmentation, which adds multiples of the principal components of the RGB pixel values to each image?
+
+ * "Deep Residual Learning for Image Recognition"
+
+ * "ImageNet Classification with Deep Convolutional Neural Networks"
+
+ * "Very Deep Convolutional Networks for Large-Scale Image Recognition"
+
+ * "Going Deeper with Convolutions"
+
+#### Question #6
+
+In PCA color augmentation as described in that paper, how is the random value `alpha_i` for each principal component chosen?
+
+ * Drawn once per image from a Gaussian with mean 0 and standard deviation 0.1
+
+ * Drawn once per pixel from a uniform distribution between 0 and 1
+
+ * Set equal to the eigenvalue of that component
+
+ * Fixed at 1 for every image
 
 ## Tasks
 ---

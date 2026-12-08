@@ -3,12 +3,33 @@
 
 ## Resources
 
+**Read or watch**:
+
+* [Reinforcement learning](https://en.wikipedia.org/wiki/Reinforcement_learning)
+* [Markov decision process](https://en.wikipedia.org/wiki/Markov_decision_process)
+* [Bellman equation](https://en.wikipedia.org/wiki/Bellman_equation)
+* [Q-learning](https://en.wikipedia.org/wiki/Q-learning)
+* [Multi-armed bandit (see the epsilon-greedy strategy)](https://en.wikipedia.org/wiki/Multi-armed_bandit)
+* [Part 1: Key Concepts in RL (OpenAI Spinning Up)](https://spinningup.openai.com/en/latest/spinningup/rl_intro.html)
+* [Introduction to Q-Learning (Hugging Face Deep RL Course)](https://huggingface.co/learn/deep-rl-course/unit2/introduction)
+* [Introducing Q-Learning (Hugging Face Deep RL Course)](https://huggingface.co/learn/deep-rl-course/unit2/q-learning)
+* [A (Long) Peek into Reinforcement Learning](https://lilianweng.github.io/posts/2018-02-19-rl-overview/)
+* [Reinforcement Learning: An Introduction (Sutton & Barto, 2nd edition)](https://incompleteideas.net/book/the-book-2nd.html)
+
 **As references**:
 
 * [Frozen Lake (Gymnasium documentation)](https://gymnasium.farama.org/environments/toy_text/frozen_lake/)
+* [Basic Usage (Gymnasium documentation)](https://gymnasium.farama.org/introduction/basic_usage/)
+* [Env (Gymnasium documentation)](https://gymnasium.farama.org/api/env/)
+* [Make and register (Gymnasium documentation)](https://gymnasium.farama.org/api/registry/)
+* [numpy.zeros](https://numpy.org/doc/stable/reference/generated/numpy.zeros.html)
+* [numpy.random.uniform](https://numpy.org/doc/stable/reference/random/generated/numpy.random.uniform.html)
+* [numpy.random.randint](https://numpy.org/doc/stable/reference/random/generated/numpy.random.randint.html)
+* [numpy.argmax](https://numpy.org/doc/stable/reference/generated/numpy.argmax.html)
+* [numpy.max](https://numpy.org/doc/stable/reference/generated/numpy.max.html)
 ## Learning Objectives
 
-At the end of this project, you are expected to be able to explain to anyone, **without the help of Google**:
+At the end of this project, you are expected to be able to [explain to anyone](https://fs.blog/feynman-learning-technique/), **without the help of Google**:
 
 ### General
 
@@ -20,6 +41,8 @@ At the end of this project, you are expected to be able to explain to anyone, **
 * What is a value function? a state-value function? an action-value function?
 * What is a discount factor?
 * What is the Bellman equation?
+* What is a Q-table?
+* What is the trade-off between exploration and exploitation?
 * What is epsilon greedy?
 * What is Q-learning?
 ## Requirements
@@ -33,6 +56,104 @@ At the end of this project, you are expected to be able to explain to anyone, **
 * Your code should use the `pycodestyle` style
 * All your modules and functions should have documentation
 * All your files must be executable
+
+## Quiz questions
+
+#### Question #0
+
+In the Q-learning update `Q(s, a) <- Q(s, a) + alpha * (r + gamma * max(Q(s', a')) - Q(s, a))`, what is `gamma`?
+
+ * The learning rate
+
+ * The discount factor
+
+ * The exploration rate
+
+ * The eligibility trace factor
+
+#### Question #1
+
+With an epsilon-greedy policy and `epsilon = 0.1`, how often does the agent explore by picking an action uniformly at random?
+
+ * Every step
+
+ * About 10% of the steps
+
+ * About 90% of the steps
+
+ * Never
+
+#### Question #2
+
+What is the shape of a Q-table for the 4x4 FrozenLake map, which has 4 actions?
+
+ * `(4, 4)`
+
+ * `(4, 16)`
+
+ * `(16, 4)`
+
+ * `(64, 4)`
+
+#### Question #3
+
+Which description fits Q-learning?
+
+ * On-policy and model-based
+
+ * On-policy and model-free
+
+ * Off-policy and model-based
+
+ * Off-policy and model-free
+
+#### Question #4
+
+What does the Markov property say about an environment?
+
+ * The next state depends only on the current state and action
+
+ * The next state depends on the full history of states
+
+ * Every reward is positive
+
+ * Every transition is deterministic
+
+#### Question #5
+
+Why is `epsilon` decayed over the course of training?
+
+ * To explore a lot early on and rely more on the learned Q-values later
+
+ * To raise the learning rate over time
+
+ * To shrink the discount factor
+
+ * To make the environment deterministic
+
+#### Question #6
+
+In FrozenLake with `is_slippery=True`, what can happen when the agent chooses an action?
+
+ * It always moves in the chosen direction
+
+ * It may slide in a direction perpendicular to the chosen one
+
+ * It is sent back to the start
+
+ * It loses its turn
+
+#### Question #7
+
+What does the Bellman optimality equation express?
+
+ * The value of a state as the best expected immediate reward plus the discounted value of the next state
+
+ * The value of a state as the sum of all past rewards
+
+ * The value of a state as the average of every Q-value in the table
+
+ * The value of a state as the learning rate times the reward
 
 ## Tasks
 ---
